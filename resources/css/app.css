@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* ===== Couleurs client (gold + navy) ===== */
+    --color-gold-400: #D4AF37;
+    --color-gold-500: #C5A028;
+    --color-gold-600: #B8941F;
+    --color-navy-800: #1a1a2e;
+    --color-navy-900: #16213e;
+    --color-navy-950: #0f0f23;
+
+    /* ===== Typographies client ===== */
+    --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
+}
+
+/* ===== Classes utilitaires globales pour le layout client ===== */
+@layer utilities {
+    .gradient-overlay {
+        background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(15, 15, 35, 0.85) 100%);
+    }
+
+    .gold-gradient-text {
+        background: linear-gradient(135deg, #D4AF37 0%, #F4E4BA 50%, #D4AF37 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .gold-border {
+        border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .gold-border-hover:hover {
+        border-color: #D4AF37;
+    }
+
+    .hero-pattern {
+        background-image: radial-gradient(circle at 1px 1px, rgba(212, 175, 55, 0.15) 1px, transparent 0);
+        background-size: 40px 40px;
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+    }
+
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
